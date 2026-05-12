@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맥 초보를 위한 옵시디언 200% 활용 실습</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#4a37a0',
+                        'obsidian-light': '#6c5ce7',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        /* 토스트 알림 애니메이션 */
+        @keyframes slideInUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-enter {
+            animation: slideInUp 0.3s ease-out forwards;
+        }
+        .toast-leave {
+            animation: fadeOut 0.3s ease-in forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-obsidian-light selection:text-white">
+
+    <!-- Header -->
+    <header class="bg-obsidian text-white py-12 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">맥(Mac) 초보를 위한 옵시디언 200% 활용법</h1>
+            <p class="text-lg md:text-xl text-purple-200">AI와 지식 관리 시스템으로 구축하는 '나만의 두 번째 뇌' 실습 가이드</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto py-10 px-4 sm:px-6">
+        
+        <!-- 실습 진행률 바 (선택적 시각 요소) -->
+        <div class="mb-8 bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center justify-between">
+            <span class="text-sm font-semibold text-gray-500">실습 진행 상황</span>
+            <div class="w-2/3 bg-gray-200 rounded-full h-2.5 ml-4">
+                <div id="progress-bar" class="bg-obsidian-light h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="progress-text" class="text-sm font-bold text-obsidian ml-4">0/4 완료</span>
+        </div>
+
+        <!-- Step 1: 설치 및 기본 세팅 -->
+        <section class="bg-white rounded-xl shadow-md p-6 sm:p-8 mb-8 border border-gray-100 hover:shadow-lg transition-shadow">
+            <div class="flex items-start">
+                <input type="checkbox" class="step-checkbox mt-1.5 w-5 h-5 text-obsidian border-gray-300 rounded focus:ring-obsidian" onchange="updateProgress()">
+                <div class="ml-4 flex-1">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Step 1. 프로그램 설치 및 보관소 세팅</h2>
+                    <p class="text-gray-600 mb-4">옵시디언을 설치하고 iCloud 동기화를 위한 기본 폴더 구조를 생성합니다.</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-200">
+                        <h3 class="font-semibold text-gray-800 mb-2"><i class="fa-solid fa-link text-obsidian-light mr-2"></i>필수 링크</h3>
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="https://obsidian.md/download" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline flex items-center">
+                                    <i class="fa-solid fa-download mr-2 w-4"></i> 옵시디언 공식 다운로드 (Mac 버전)
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://chromewebstore.google.com/detail/obsidian-web-clipper" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline flex items-center">
+                                    <i class="fa-brands fa-chrome mr-2 w-4"></i> 옵시디언 웹 클리퍼 확장프로그램
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <h3 class="font-semibold text-gray-800 mb-2 mt-4"><i class="fa-solid fa-folder-tree text-obsidian-light mr-2"></i>초기 폴더 생성 미션</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-1 ml-2">
+                        <li>보관소(Vault) 위치: <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm text-pink-600">iCloud Drive</code> 내에 생성</li>
+                        <li><code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono">Inbox</code> 폴더 생성 (임시 메모용)</li>
+                        <li><code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono">Attachments</code> 폴더 생성 (이미지/첨부파일 전용)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: 웹 클리퍼 프롬프트 -->
+        <section class="bg-white rounded-xl shadow-md p-6 sm:p-8 mb-8 border border-gray-100 hover:shadow-lg transition-shadow">
+            <div class="flex items-start">
+                <input type="checkbox" class="step-checkbox mt-1.5 w-5 h-5 text-obsidian border-gray-300 rounded focus:ring-obsidian" onchange="updateProgress()">
+                <div class="ml-4 flex-1">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Step 2. 웹 클리퍼 AI 요약 세팅</h2>
+                    <p class="text-gray-600 mb-4">인터넷 기사를 스크랩할 때 자동으로 3줄 요약이 포함되도록 템플릿을 설정합니다.</p>
+                    
+                    <label class="block text-sm font-medium text-gray-700 mb-2">웹 클리퍼 템플릿에 추가할 프롬프트 변수:</label>
+                    <div class="relative bg-gray-800 rounded-lg p-4 group">
+                        <pre id="code-clipper" class="text-green-400 font-mono text-sm overflow-x-auto whitespace-pre-wrap">{{이 기사를 3개의 불렛포인트로 요약해줘}}</pre>
+                        <button onclick="copyCode('code-clipper')" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-white p-2 rounded-md transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" aria-label="복사하기" title="복사하기">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: 클로드 코드 -->
+        <section class="bg-white rounded-xl shadow-md p-6 sm:p-8 mb-8 border border-gray-100 hover:shadow-lg transition-shadow">
+            <div class="flex items-start">
+                <input type="checkbox" class="step-checkbox mt-1.5 w-5 h-5 text-obsidian border-gray-300 rounded focus:ring-obsidian" onchange="updateProgress()">
+                <div class="ml-4 flex-1">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Step 3. 터미널 AI 사서 '클로드 코드(Claude Code)'</h2>
+                    <p class="text-gray-600 mb-4">터미널에서 클로드 코드를 실행하여 LLM 위키 구조를 위한 기초 룰북을 생성합니다.</p>
+                    
+                    <label class="block text-sm font-medium text-gray-700 mb-2">1. 실행 명령어 (터미널에서 입력):</label>
+                    <div class="relative bg-gray-800 rounded-lg p-4 mb-4 group">
+                        <pre id="code-claude-run" class="text-blue-300 font-mono text-sm">cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/MyVault<br>claude</pre>
+                        <button onclick="copyCode('code-claude-run')" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-white p-2 rounded-md transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="복사하기">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">2. 룰북 생성 프롬프트 (클로드 코드 실행 후 입력):</label>
+                    <div class="relative bg-gray-800 rounded-lg p-4 mb-4 group">
+                        <pre id="code-claude-prompt" class="text-yellow-300 font-mono text-sm whitespace-pre-wrap">안드레 카파시의 LLM 위키(Wiki) 구조를 참고해서, 내 옵시디언 보관소를 관리하기 위한 시스템 룰북(claude.md)을 작성해 줘.</pre>
+                        <button onclick="copyCode('code-claude-prompt')" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-white p-2 rounded-md transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="복사하기">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mt-4">
+                        <p class="text-sm text-blue-800 font-semibold mb-1"><i class="fa-solid fa-terminal mr-1"></i> 유용한 슬래시 커맨드</p>
+                        <ul class="text-sm text-blue-800 space-y-1">
+                            <li><code class="font-bold">/ingest</code> : 수집된 새 자료를 위키 포맷으로 정제</li>
+                            <li><code class="font-bold">/query [질문]</code> : 내 지식 베이스 검색 및 질의응답</li>
+                            <li><code class="font-bold">/lint</code> : 기존 지식 건강검진 (모순, 끊어진 링크 탐색)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: 오픈클로 -->
+        <section class="bg-white rounded-xl shadow-md p-6 sm:p-8 border border-gray-100 hover:shadow-lg transition-shadow">
+            <div class="flex items-start">
+                <input type="checkbox" class="step-checkbox mt-1.5 w-5 h-5 text-obsidian border-gray-300 rounded focus:ring-obsidian" onchange="updateProgress()">
+                <div class="ml-4 flex-1">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Step 4. 자율형 에이전트 '오픈클로(OpenClaw)'</h2>
+                    <p class="text-gray-600 mb-4">모바일 메신저로 툭 던진 메모를 옵시디언 에코 엔진을 통해 기존 노트와 자동 연결해 봅니다.</p>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">카카오톡/텔레그램 전송용 프롬프트:</label>
+                    <div class="relative bg-gray-800 rounded-lg p-4 mb-4 group">
+                        <pre id="code-openclaw" class="text-pink-300 font-mono text-sm whitespace-pre-wrap">이 무질서한 회의록 메모를 옵시디언 제텔카스텐 원칙에 맞게 정리해주고, 관련된 기존 프로젝트 노트들을 찾아서 알아서 [[위키링크]]로 연결해 줘.</pre>
+                        <button onclick="copyCode('code-openclaw')" class="absolute top-2 right-2 bg-gray-700 hover:bg-gray-600 text-white p-2 rounded-md transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="복사하기">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 mt-6">
+                        <div class="flex items-center mb-2">
+                            <i class="fa-solid fa-shield-halved text-red-600 text-xl mr-2"></i>
+                            <h3 class="text-red-800 font-bold">보안 경고 (Security Alert)</h3>
+                        </div>
+                        <p class="text-sm text-red-700">
+                            파일 시스템 접근 권한을 AI에게 직접 부여하는 것은 위험할 수 있습니다. 무단 삭제 등의 사고를 방지하기 위해 
+                            <strong>도커(Docker) 기반 가상 환경</strong>이나 <strong>탱크 OS(Tank OS)</strong>와 같은 격리된 컨테이너 환경에서 실행하는 것을 강력히 권장합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-8 text-center mt-12">
+        <p>© 2026 옵시디언 200% 활용 연수 실습 가이드. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2"></div>
+
+    <!-- Scripts -->
+    <script>
+        // 클립보드 복사 기능
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            const textToCopy = codeElement.innerText || codeElement.textContent;
+
+            // 최신 클립보드 API 사용 시도
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => showToast('✅ 성공적으로 복사되었습니다!'))
+                    .catch(err => fallbackCopyTextToClipboard(textToCopy));
+            } else {
+                // HTTP 환경 또는 iframe 제한 시 Fallback
+                fallbackCopyTextToClipboard(textToCopy);
+            }
+        }
+
+        // Fallback 복사 (execCommand)
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            
+            // 화면 밖으로 밀어내기
+            textArea.style.position = "fixed";
+            textArea.style.top = "-9999px";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('✅ 성공적으로 복사되었습니다!');
+                } else {
+                    showToast('❌ 복사에 실패했습니다. 직접 드래그하여 복사해주세요.');
+                }
+            } catch (err) {
+                showToast('❌ 브라우저가 복사 기능을 지원하지 않습니다.');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // 토스트 알림 표시
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = 'bg-gray-900 text-white px-6 py-3 rounded-lg shadow-xl text-sm font-medium flex items-center toast-enter';
+            toast.innerHTML = message;
+            
+            container.appendChild(toast);
+
+            // 2.5초 후 사라지는 애니메이션 적용
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-leave');
+                
+                // 애니메이션 완료 후 DOM에서 제거
+                setTimeout(() => {
+                    if(container.contains(toast)) {
+                        container.removeChild(toast);
+                    }
+                }, 300);
+            }, 2500);
+        }
+
+        // 진행률 업데이트
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.step-checkbox');
+            const total = checkboxes.length;
+            let checkedCount = 0;
+            
+            checkboxes.forEach(cb => {
+                if(cb.checked) checkedCount++;
+            });
+
+            const percentage = (checkedCount / total) * 100;
+            
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = `${checkedCount}/${total} 완료`;
+            
+            if(checkedCount === total) {
+                showToast('🎉 모든 실습 과정을 완료하셨습니다!');
+            }
+        }
+    </script>
+</body>
+</html>
